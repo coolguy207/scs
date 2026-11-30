@@ -22,7 +22,7 @@
 # ---------------------------------------------------------------------------
 
 APPS = [
-    {"id": "simple_clicker", "label": "clicker game",
+    {"id": "simple_clicker", "label": "Clicker Game",
      "description": "click the object get points spend them!",
      "app": "simple_clicker"},
     {"id": "fourier_ear_lab", "label": "Fourier Ear Lab",
