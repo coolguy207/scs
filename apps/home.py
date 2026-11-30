@@ -22,9 +22,9 @@
 # ---------------------------------------------------------------------------
 
 APPS = [
-    {"id": "drone_control_theory", "label": "Drone Control Theory",
-     "description": "Control theory with a flying drone",
-     "app": "drone_control_theory"},
+    {"id": "simple_clicker", "label": "clicker game",
+     "description": "click the object get points spend them!",
+     "app": "simple_clicker"},
     {"id": "fourier_ear_lab", "label": "Fourier Ear Lab",
      "description": "Hear how the ear does a Fourier transform",
      "app": "fourier_ear_lab"},
