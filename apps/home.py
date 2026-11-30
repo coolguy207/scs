@@ -22,13 +22,13 @@
 # ---------------------------------------------------------------------------
 
 APPS = [
-    {"id": "simple_clicker", "label": "Clicker Game",
-     "description": "click the object get points spend them!",
-     "app": "simple_clicker"},
-    {"id": "fourier_ear_lab", "label": "Fourier Ear Lab",
+        {"id": "fourier_ear_lab", "label": "Fourier Ear Lab",
      "description": "Hear how the ear does a Fourier transform",
      "app": "fourier_ear_lab"},
     {"id": "ofdm", "label": "OFDM",
+     {"id": "simple_clicker", "label": "Clicker Game",
+     "description": "click the object get points spend them!",
+     "app": "simple_clicker"},
      "description": "Orthogonal frequency division multiplexing",
      "app": "ofdm"},
     {"id": "robot_training", "label": "Robot Training",
