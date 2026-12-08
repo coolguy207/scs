@@ -1,9 +1,9 @@
 from scs import *
-
+from extensions.local_storage inport set as ls_set 
+from extensions.local_storage inport get as ls_get
 #modle were you keep vareables 
 def onAppStart(app):
     app.cookieR=100
-    app.score=0
     app.scoreX=5
     app.cookieX=200
     app.cookieY=200
@@ -11,15 +11,24 @@ def onAppStart(app):
     app.RY=350
     app.RW=50
     app.RH=50
-    app.cost=10
-    app.presspower=1
+    app.time=0
+    app.cost=ls_get("simple_cost", 10)
+    app.presspower=ls_get("simple_presspower", 1)
+    app.score=ls_get("simple_score", 0)
     app.shop="red"
 #controler were you chang them/ interact with code 
+def save(app, score, cost, presspower):
+    ls_set("simple_score", score)
+    ls_set("simple_cost", cost)
+    ls_set("simple_presspower", presspower)
 def onStep(app):
     if app.cost<=app.score:
         app.shop="green"
     else:
         app.shop="red"
+    app.time+=1
+    if app.time=360:
+        save()
 def cheackhit(app, x, y):
     if (abs(app.cookieX-x )<app.cookieR and abs(app.cookieY-y )<app.cookieR):
         print("hit")
