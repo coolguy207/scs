@@ -46,6 +46,15 @@ APPS = [
     {"id": "spatial_audio", "label": "Spatial Audio",
      "description": "3D Spatial Audio",
      "app": "spatial_audio"},
+    {"id": "tic_tac_toe", "label": "Tic Tac Toe",
+     "description": "Yo yo, Tic Tac Toe!",
+     "app": "tic_tac_toe"},
+    {"id": "sprites", "label": "Sprite Lab",
+     "description": "Test and explore your spritesheets.",
+     "app": "sprites"},
+    {"id": "spriteland", "label": "SpriteLand",
+     "description": "Sprites demo.",
+     "app": "spriteland"},
 ]
 
 THEME_CONFIG = {

@@ -1,13 +1,13 @@
-[SCS : Scientific Computing System](scs.jpg)
+![SCS : Scientific Computing System](scs.jpg)
 
 # SCS : Scientific Computing System
 
 > A fast, faithful, Brython-powered implementation of the **CMU Graphics** API that runs in the browser. No server-side Python backend is required; scientific-computing labs load Pyodide and SciPy in a Web Worker when needed.
 
-[[Brython](https://img.shields.io/badge/Brython-3.11.3-blue)](https://brython.info/)
-[[CMU Graphics](https://img.shields.io/badge/API-CMU%20Graphics-red)](https://academy.cs.cmu.edu/)
-[[License](https://img.shields.io/badge/license-MIT-black)](LICENSE)
-[[Apps](https://img.shields.io/badge/apps-19-green)](#apps-included)
+[![Brython](https://img.shields.io/badge/Brython-3.11.3-blue)](https://brython.info/)
+[![CMU Graphics](https://img.shields.io/badge/API-CMU%20Graphics-red)](https://academy.cs.cmu.edu/)
+[![License](https://img.shields.io/badge/license-MIT-black)](LICENSE)
+[![Apps](https://img.shields.io/badge/apps-19-green)](#apps-included)
 
 Live demo:
 <a href="https://ericeisaman.github.io/scs/" target="_blank" rel="noopener noreferrer">
@@ -84,19 +84,6 @@ See `docs/ARCHITECTURE_XR.md` for the XR loop, `FrameContext`, lifecycle, and se
 See [REPOSITORY_OVERVIEW.md](REPOSITORY_OVERVIEW.md#recent-optimizations-november-2026) for technical details.
 
 ---
-
-## New Interactive Labs
-
-SCS now pairs its CMU Graphics runtime with focused visual and scientific-computing experiences:
-
-| Lab | Explore |
-| --- | --- |
-| [Nonlinear Solver](https://ericeisaman.github.io/scs/?app=linear_solver) | Solve nonlinear equation systems with SciPy's `optimize.root`. |
-| [ODE Solver](https://ericeisaman.github.io/scs/?app=ode) | Integrate and animate six physics, mechanics, and chemistry ODE presets with SciPy. |
-| [Eigenvectors](https://ericeisaman.github.io/scs/?app=eigenvalue) | See how stretch, shear, rotation, and reflection transform vectors and eigenvector spans. |
-| [Image Processing](https://ericeisaman.github.io/scs/?app=image_processing) | Apply Gaussian filtering, Sobel edges, and binary morphology to an image. |
-
-Brython remains the rendering runtime. SciPy computations run in an optional Pyodide worker; the ODE lab animates successfully returned samples locally in Brython. The reusable `extensions.file_loader` handles local image files and image URLs.
 
 ### What is this?
 
