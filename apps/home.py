@@ -46,7 +46,7 @@ APPS = [
     {"id": "spatial_audio", "label": "Spatial Audio",
      "description": "3D Spatial Audio",
      "app": "spatial_audio"},
-   {"id": "simple_clicker", "label": "clicker game",
+    {"id": "simple_clicker", "label": "clicker game",
      "description": "click the object get points spend them!",
      "app": "simple_clicker"},
     {"id": "sprites", "label": "Sprite Lab",
