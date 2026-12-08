@@ -1,6 +1,6 @@
 from scs import *
-from extensions.local_storage inport set as ls_set 
-from extensions.local_storage inport get as ls_get
+from extensions.local_storage import set as ls_set 
+from extensions.local_storage import get as ls_get
 #modle were you keep vareables 
 def onAppStart(app):
     app.cookieR=100
