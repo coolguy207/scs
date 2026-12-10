@@ -16,7 +16,7 @@ def onAppStart(app):
     app.presspower=ls_get("simple_presspower", 1)
     app.score=ls_get("simple_score", 0)
     app.shop="red"
-#controler were you chang them/ interact with code 
+#controler were you chang them/interact with code 
 def save(app):
     ls_set("simple_score", app.score)
     ls_set("simple_cost", app.cost)
@@ -28,7 +28,7 @@ def onStep(app):
         app.shop="red"
 
 def cheackhit(app, x, y):
-    if (abs(app.cookieX-x)<app.cookieR and abs(app.cookieY-y )<app.cookieR):
+    if ((app.cookieX-x)**2 + (app.cookieY-y)**2) < (app.cookieR**2):
         save(app)
         app.cookieR-=10
         app.score+=app.presspower
