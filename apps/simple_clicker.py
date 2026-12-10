@@ -32,7 +32,7 @@ def onStep(app):
         app.time=0
 def cheackhit(app, x, y):
     if (abs(app.cookieX-x)<app.cookieR and abs(app.cookieY-y )<app.cookieR):
-        print("hit")
+        save(app)
         app.cookieR-=10
         app.score+=app.presspower
     if (x>app.RX and y>app.RY and y<app.RY+app.RH and x<app.RX+app.RW) and (app.score>=app.cost):
