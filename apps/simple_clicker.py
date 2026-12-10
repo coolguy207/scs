@@ -40,6 +40,7 @@ def cheackhit(app, x, y):
         print("good")
         app.cost*=2
         app.presspower+=1
+        save()
 def onMousePress(app, x, y):
     cheackhit(app, x,y)
     app.scoreX=5
