@@ -26,10 +26,7 @@ def onStep(app):
         app.shop="green"
     else:
         app.shop="red"
-    app.time+=1
-    if app.time==360:
-        save(app)
-        app.time=0
+
 def cheackhit(app, x, y):
     if (abs(app.cookieX-x)<app.cookieR and abs(app.cookieY-y )<app.cookieR):
         save(app)
@@ -40,7 +37,6 @@ def cheackhit(app, x, y):
         print("good")
         app.cost*=2
         app.presspower+=1
-        save(app)
 def onMousePress(app, x, y):
     cheackhit(app, x,y)
     app.scoreX=5
