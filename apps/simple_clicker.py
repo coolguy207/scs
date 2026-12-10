@@ -51,12 +51,12 @@ def onMouseRelease(app, x, y):
 def redrawAll(app):
        
         drawRect(app.RX,app.RY,app.RW,app.RH, fill=app.shop)
-        drawLabel(app.cost, app.RX+20, app.RY-10, size=25, align='center')
+        drawLabel(str(app.cost), app.RX+20, app.RY-10, size=25, align='center')
         #cookie
         drawCircle(app.cookieX,app.cookieY,app.cookieR, fill='saddlebrown')
         
         #score
-        drawLabel(app.score, app.scoreX, 32, size=80, align='left')
+        drawLabel(str(app.score), app.scoreX, 32, size=80, align='left')
 def main():
     runApp(400,400)
     
