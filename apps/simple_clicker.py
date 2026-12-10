@@ -17,11 +17,11 @@ def onAppStart(app):
     app.score=ls_get("simple_score", 0)
     app.shop="red"
 #controler were you chang them/ interact with code 
-def save(app, app.cost, app.score, app.presspower):
+def save(app):
     ls_set("simple_score", app.score)
     ls_set("simple_cost", app.cost)
     ls_set("simple_presspower", app.presspower)
-def onStep(app, app.cost, app.score, app.presspower):
+def onStep(app):
     if app.cost<=app.score:
         app.shop="green"
     else:
@@ -40,7 +40,7 @@ def cheackhit(app, x, y):
         print("good")
         app.cost*=2
         app.presspower+=1
-        save(app, app.cost, app.score, app.presspower)
+        save(app)
 def onMousePress(app, x, y):
     cheackhit(app, x,y)
     app.scoreX=5
