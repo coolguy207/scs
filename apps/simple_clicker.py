@@ -18,9 +18,9 @@ def onAppStart(app):
     app.shop="red"
 #controler were you chang them/ interact with code 
 def save(app):
-    ls_set("simple_score", score)
-    ls_set("simple_cost", cost)
-    ls_set("simple_presspower", presspower)
+    ls_set("simple_score", app.score)
+    ls_set("simple_cost", app.cost)
+    ls_set("simple_presspower", app.presspower)
 def onStep(app):
     if app.cost<=app.score:
         app.shop="green"
