@@ -27,8 +27,9 @@ def onStep(app):
     else:
         app.shop="red"
     app.time+=1
-    if app.time=360:
+    if app.time==360:
         save()
+        app.time=0
 def cheackhit(app, x, y):
     if (abs(app.cookieX-x )<app.cookieR and abs(app.cookieY-y )<app.cookieR):
         print("hit")
