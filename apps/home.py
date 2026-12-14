@@ -55,9 +55,9 @@ APPS = [
     {"id": "spriteland", "label": "SpriteLand",
      "description": "Sprites demo.",
      "app": "spriteland"},
-    {"id": "tower_defense", "label": "Tower Defense",
-     "description": "Simple Tower Defense",
-     "app": "tower_defense"},
+    {"id": "simple_clicker", "label": "Clicker Game",
+     "description": "click the object get points spend them!",
+     "app": "simple_clicker"},
 ]
 
 THEME_CONFIG = {
