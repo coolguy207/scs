@@ -22,36 +22,42 @@
 # ---------------------------------------------------------------------------
 
 APPS = [
+    {"id": "drone_control_theory", "label": "Drone Control Theory",
+     "description": "Control theory with a flying drone",
+     "app": "drone_control_theory"},
     {"id": "fourier_ear_lab", "label": "Fourier Ear Lab",
      "description": "Hear how the ear does a Fourier transform",
      "app": "fourier_ear_lab"},
     {"id": "ofdm", "label": "OFDM",
      "description": "Orthogonal frequency division multiplexing",
      "app": "ofdm"},
-    {"id": "simple_clicker", "label": "Clicker Game",
-     "description": "click the object get points spend them!",
-     "app": "simple_clicker"},
     {"id": "robot_training", "label": "Robot Training",
      "description": "OpenArm 2.0 teleop training lab",
      "app": "robot_training"},
-    {"id": "grapher", "label": "Grapher",
-     "description": "Graph functions and data",
-     "app": "grapher"},
+    {"id": "sodoku", "label": "Sodoku Championship",
+     "description": "Multiplayer Sodoku",
+     "app": "sodoku"},
+    {"id": "minesweeper", "label": "Minesweeper 💣",
+     "description": "Get Your Sweep On 🧹",
+     "app": "minesweeper"},
     {"id": "gorillas", "label": "Gorillas",
      "description": "Classic Gorillas artillery game",
      "app": "gorillas"},
     {"id": "pacman", "label": "Pac-Man",
      "description": "Pac-Man clone",
      "app": "pacman"},
-    {"id": "spatial_audio", "label": "Spatial Audio",
-     "description": "3D Spatial Audio",
-     "app": "spatial_audio"},
+    {"id": "tic_tac_toe", "label": "Tic Tac Toe",
+     "description": "Yo yo, Tic Tac Toe!",
+     "app": "tic_tac_toe"},
     {"id": "sprites", "label": "Sprite Lab",
      "description": "Test and explore your spritesheets.",
      "app": "sprites"},
     {"id": "spriteland", "label": "SpriteLand",
      "description": "Sprites demo.",
      "app": "spriteland"},
+    {"id": "tower_defense", "label": "Tower Defense",
+     "description": "Simple Tower Defense",
+     "app": "tower_defense"},
 ]
 
 THEME_CONFIG = {
@@ -75,7 +81,7 @@ THEME_CONFIG = {
 }
 
 # Default loaded app. Must be one of the ids in APPS above.
-DEFAULT_APP = "fourier_ear_lab"
+DEFAULT_APP = "drone_control_theory"
 
 HOME_TITLE = "SCS Home"
 
