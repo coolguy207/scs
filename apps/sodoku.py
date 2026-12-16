@@ -41,10 +41,10 @@ import random
 APP_WIDTH = 1050
 APP_HEIGHT = 700
 
-ENVIRONMENT_CHAMPIONSHIP = 'sodoku-race-championship'
-GAME_ID_CHAMPIONSHIP = 'sodoku-race-championship'
-ENVIRONMENT_PRACTICE = 'sodoku-race-practice'
-GAME_ID_PRACTICE = 'sodoku-race-practice'
+ENVIRONMENT_CHAMPIONSHIP = 'sodoku-race-championship-v3'
+GAME_ID_CHAMPIONSHIP = 'sodoku-race-championship-v3'
+ENVIRONMENT_PRACTICE = 'sodoku-race-practice-v3'
+GAME_ID_PRACTICE = 'sodoku-race-practice-v3'
 ENVIRONMENT_NAME = ENVIRONMENT_PRACTICE
 GAME_ID = GAME_ID_PRACTICE
 GAME_MODE = 'practice'
@@ -87,6 +87,8 @@ GAME_STATE_SCHEMA = {
                      'max': 81},
         'mode': {'type': 'string', 'authority': 'client',
                      'default': 'practice'},
+        'room': {'type': 'string', 'authority': 'client',
+                     'default': ''},
     },
 }
 
@@ -353,6 +355,14 @@ def _sync_from_client(app):
         app.is_synchronizer = bool(app.client.is_synchronizer)
     except Exception:
         pass
+    try:
+        if getattr(app.client, 'match_status', None) is not None: app.match_status = app.client.match_status
+    except Exception:
+        pass
+    try:
+        if getattr(app.client, 'queue_position', None) is not None: app.queue_position = app.client.queue_position
+    except Exception:
+        pass
 
 def _on_stream_open(app):
     app.stream_open = True
@@ -415,6 +425,7 @@ def _game_state_payload(app):
         'hints': int(app.hints),
         'hint_cells': _board_to_str(app.hint_cells),
         'mode': str(app.mode),
+        'room': str(app.room_id or ''),
     }
 
 def _is_game_over(app):
@@ -511,6 +522,7 @@ def _parse_client_left(app, entry):
             cid = entry.get('clientId') or entry.get('client_id')
     if cid is not None and cid == app.opp_client_id:
         app.opp_present = False
+        app.opp_client_id = None
         app.opp_name = '-'
         add_log(app, 'opponent left')
 
@@ -526,6 +538,14 @@ def _parse_game_state_entry(app, entry, fallback_id=None):
     if not isinstance(state, dict):
         return
     if 'puzzle' not in state and 'board' not in state:
+        return
+    _opp_room = state.get('room') or state.get('room_id') or state.get('roomId')
+    if _opp_room is not None and str(_opp_room) != '' and app.room_id is not None and str(_opp_room) != str(app.room_id):
+        return
+    _opp_mode = state.get('mode')
+    if _opp_mode is not None and str(_opp_mode) != '' and str(_opp_mode) != str(app.mode):
+        return
+    if app.opp_present and app.opp_client_id is not None and cid != app.opp_client_id:
         return
     puzzle_s = state.get('puzzle')
     board_s = state.get('board')
@@ -787,8 +807,8 @@ async def do_join(app):
             display_name=name,
             skill={'rating': 1500} if app.mode == 'championship' else {'rating': 1000},
             max_players_per_room=2,
-            min_players_per_room=1,
-            requires_matchmaking=True if app.mode == 'championship' else False,
+            min_players_per_room=2,
+            requires_matchmaking=True,
             max_initial_skill_gap=100 if app.mode == 'championship' else None,
             gap_widen_per_sec=5 if app.mode == 'championship' else None,
             max_skill_gap=300 if app.mode == 'championship' else None,
@@ -1269,16 +1289,23 @@ def _draw_opp_board(app):
         if app.opp_puzzle[idx] != 0:
             fill = rgb(60, 40, 40)
             border = rgb(150, 100, 100)
+        elif app.opp_board[idx] != 0 and app.opp_hint_cells[idx] == 1:
+            fill = rgb(150, 90, 20)
+            border = rgb(255, 180, 80)
+        elif app.opp_board[idx] != 0:
+            fill = rgb(30, 110, 55)
+            border = rgb(80, 200, 120)
         elif idx == app.opp_selected:
             fill = rgb(70, 60, 40)
             border = rgb(255, 210, 90)
         else:
             fill = rgb(32, 32, 38)
             border = rgb(80, 80, 95)
+        if idx == app.opp_selected and app.opp_puzzle[idx] == 0:
+            border = rgb(255, 210, 90)
         drawRect(x, y, OPP_CELL, OPP_CELL, fill=fill, border=border, borderWidth=1)
-        if app.opp_board[idx] != 0:
-            opp_col = rgb(255, 180, 80) if app.opp_hint_cells[idx] == 1 else rgb(255, 255, 255)
-            drawLabel(str(app.opp_board[idx]), x + OPP_CELL // 2, y + OPP_CELL // 2, size=14, bold=True, fill=opp_col)
+        if app.opp_puzzle[idx] != 0:
+            drawLabel(str(app.opp_puzzle[idx]), x + OPP_CELL // 2, y + OPP_CELL // 2, size=14, bold=True, fill=rgb(180, 160, 160))
     for i in range(4):
         p = i * 3
         drawLine(OPP_BOARD_X + p * OPP_CELL, OPP_BOARD_Y, OPP_BOARD_X + p * OPP_CELL, OPP_BOARD_Y + OPP_BOARD_H, fill=rgb(255, 255, 255), lineWidth=2)
